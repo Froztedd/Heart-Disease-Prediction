@@ -1,0 +1,85 @@
+{
+  "model_name": "random_forest",
+  "pipeline_repr": "Pipeline(steps=[('scaler', StandardScaler()),\n                ('clf',\n                 RandomForestClassifier(max_depth=4, min_samples_leaf=4,\n                                        n_estimators=200, n_jobs=-1,\n                                        random_state=42))])",
+  "best_params": {
+    "clf__max_depth": 4,
+    "clf__min_samples_leaf": 4,
+    "clf__n_estimators": 200
+  },
+  "feature_order": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "target": "target",
+  "random_state": 42,
+  "training_date_utc": "2026-04-25T10:16:35+00:00",
+  "metrics": {
+    "cv_roc_auc_mean": 0.9170810670810671,
+    "cv_roc_auc_std": 0.02609164418472149,
+    "test_accuracy": 0.819672131147541,
+    "test_precision": 0.8148148148148148,
+    "test_recall": 0.7857142857142857,
+    "test_f1": 0.8,
+    "test_roc_auc": 0.8917748917748918
+  },
+  "all_models": [
+    {
+      "name": "logreg",
+      "best_params": {
+        "clf__C": 10.0,
+        "clf__penalty": "l2"
+      },
+      "cv_roc_auc_mean": 0.9074203574203572,
+      "cv_roc_auc_std": 0.030893867476752438,
+      "test_accuracy": 0.7868852459016393,
+      "test_precision": 0.7777777777777778,
+      "test_recall": 0.75,
+      "test_f1": 0.7636363636363637,
+      "test_roc_auc": 0.8874458874458875
+    },
+    {
+      "name": "random_forest",
+      "best_params": {
+        "clf__max_depth": 4,
+        "clf__min_samples_leaf": 4,
+        "clf__n_estimators": 200
+      },
+      "cv_roc_auc_mean": 0.9170810670810671,
+      "cv_roc_auc_std": 0.02609164418472149,
+      "test_accuracy": 0.819672131147541,
+      "test_precision": 0.8148148148148148,
+      "test_recall": 0.7857142857142857,
+      "test_f1": 0.8,
+      "test_roc_auc": 0.8917748917748918
+    },
+    {
+      "name": "svm_rbf",
+      "best_params": {
+        "clf__C": 10.0,
+        "clf__gamma": 0.01
+      },
+      "cv_roc_auc_mean": 0.9074462574462574,
+      "cv_roc_auc_std": 0.026343891491018217,
+      "test_accuracy": 0.8032786885245902,
+      "test_precision": 0.8076923076923077,
+      "test_recall": 0.75,
+      "test_f1": 0.7777777777777778,
+      "test_roc_auc": 0.8917748917748918
+    }
+  ],
+  "dataset": {
+    "source": "UCI Cleveland Heart Disease (Kaggle 1025-row mirror, deduplicated)",
+    "n_features": 13
+  }
+}
