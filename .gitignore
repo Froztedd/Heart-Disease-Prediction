@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+*.egg-info/
+
+# Models (track only the sample / final artifact via Git LFS later if needed)
+models/*.pkl
+models/*.joblib
+!models/best_model.pkl
+!models/best_model_metadata.json
+
+# Data: keep a small sample for tests, ignore everything else
+data/raw/*
+data/processed/*
+!data/raw/heart.csv
+!data/processed/heart_clean.csv
+!data/processed/sample.csv
+
+# Frontend
+node_modules/
+dist/
+.vite/
+*.local
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
