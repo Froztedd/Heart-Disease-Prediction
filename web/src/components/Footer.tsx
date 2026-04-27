@@ -10,16 +10,43 @@ export function Footer({ metadata }: Props) {
   const auc = metadata?.metrics?.test_roc_auc?.toFixed(3) ?? "—";
 
   return (
-    <footer className="mt-12 border-t">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 px-4 py-6 text-xs text-[var(--color-muted-foreground)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span>Model: <span className="font-mono text-[var(--color-foreground)]">{model}</span></span>
-          <span>Trained: <span className="font-mono text-[var(--color-foreground)]">{trained}</span></span>
-          <span>Test ROC-AUC: <span className="font-mono text-[var(--color-foreground)]">{auc}</span></span>
-          <span>Dataset: UCI Cleveland (n=302, deduplicated)</span>
+    <footer className="border-t">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 text-sm sm:grid-cols-[2fr_3fr] sm:px-6">
+        <div className="space-y-2">
+          <p className="font-serif text-2xl italic">heart.dx</p>
+          <p className="max-w-sm text-xs text-[var(--color-muted-foreground)]">
+            Educational portfolio project demonstrating leakage-free ML and
+            explainable predictions on the UCI Cleveland heart disease dataset.
+          </p>
         </div>
-        <div>MIT License · Educational portfolio project</div>
+
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-xs sm:grid-cols-4">
+          <Stat k="Model"        v={model} />
+          <Stat k="Trained"      v={trained} />
+          <Stat k="Test ROC-AUC" v={auc} />
+          <Stat k="Dataset"      v="UCI Cleveland · n=302" small />
+        </dl>
+      </div>
+
+      <div className="border-t bg-[var(--color-muted)]/30">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted-foreground)] sm:px-6">
+          <span>MIT license</span>
+          <span>Not a medical device</span>
+        </div>
       </div>
     </footer>
+  );
+}
+
+function Stat({ k, v, small }: { k: string; v: string; small?: boolean }) {
+  return (
+    <div>
+      <dt className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-muted-foreground)]">
+        {k}
+      </dt>
+      <dd className={`font-mono ${small ? "text-[11px]" : "text-sm"} text-[var(--color-foreground)]`}>
+        {v}
+      </dd>
+    </div>
   );
 }

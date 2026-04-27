@@ -10,9 +10,14 @@ export function MethodologyPage({ metadata }: Props) {
 
   return (
     <div className="space-y-6">
-      <section>
-        <h1 className="text-3xl font-semibold tracking-tight">Methodology</h1>
-        <p className="mt-2 text-[var(--color-muted-foreground)] max-w-3xl">
+      <section className="space-y-2">
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted-foreground)]">
+          Methodology
+        </p>
+        <h1 className="display text-5xl">
+          How the model <span className="italic">earned</span> its numbers.
+        </h1>
+        <p className="mt-3 max-w-3xl text-[var(--color-muted-foreground)]">
           What this project does, what it does not, and how the numbers in the
           footer were produced.
         </p>

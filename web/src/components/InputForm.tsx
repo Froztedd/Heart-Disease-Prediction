@@ -2,9 +2,10 @@ import { useEffect, useMemo } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Activity, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { motion } from "motion/react";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Input, Label } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
@@ -51,19 +52,19 @@ export function InputForm({ features, defaultValues, onSubmit, isPending }: Prop
   const currentValues = watch();
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Activity className="h-5 w-5" />
-          Patient features
-        </CardTitle>
-        <CardDescription>
-          Enter clinical values, or load a sample patient. Educational demo only,
-          not a clinical tool.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-5">
+    <Card className="card-glow sticky top-24">
+      <CardContent className="space-y-5 py-6">
+        <div className="space-y-1.5">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted-foreground)]">
+            Inputs · 13 clinical features
+          </p>
+          <h3 className="font-serif text-2xl tracking-tight">Patient profile</h3>
+        </div>
+
         <div className="flex flex-wrap gap-2">
+          <span className="self-center text-[10px] font-mono uppercase tracking-wider text-[var(--color-muted-foreground)]">
+            Quick preset:
+          </span>
           {PRESETS.map((p) => (
             <Button
               key={p.name}
@@ -80,19 +81,25 @@ export function InputForm({ features, defaultValues, onSubmit, isPending }: Prop
 
         <form onSubmit={handleSubmit(submit)} className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {features.map((f) => {
+            {features.map((f, idx) => {
               const err = errors[f.name as keyof typeof errors];
               const value = currentValues[f.name];
               const hasCategories = f.type !== "continuous" && f.categories;
 
               return (
-                <div key={f.name} className="space-y-1.5">
+                <motion.div
+                  key={f.name}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: idx * 0.02 }}
+                  className="space-y-1.5"
+                >
                   <div className="flex items-baseline justify-between gap-2">
                     <Label htmlFor={f.name} className="capitalize">
                       {f.name}
                     </Label>
-                    <span className="text-xs text-[var(--color-muted-foreground)]">
-                      {f.description}
+                    <span className="text-[10px] uppercase tracking-wider text-[var(--color-muted-foreground)]">
+                      {f.description.split("(")[0].trim()}
                     </span>
                   </div>
 
@@ -127,7 +134,7 @@ export function InputForm({ features, defaultValues, onSubmit, isPending }: Prop
                       {String((err as { message?: string }).message ?? "Invalid")}
                     </p>
                   )}
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -146,4 +153,3 @@ export function InputForm({ features, defaultValues, onSubmit, isPending }: Prop
     </Card>
   );
 }
-

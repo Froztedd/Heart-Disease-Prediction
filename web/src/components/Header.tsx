@@ -8,15 +8,19 @@ interface Props {
 
 export function Header({ page, onNavigate }: Props) {
   return (
-    <header className="sticky top-0 z-30 backdrop-blur bg-[var(--color-background)]/80 border-b">
+    <header className="sticky top-0 z-30 border-b bg-[color-mix(in_oklch,var(--color-background)_82%,transparent)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <button
-          className="flex items-center gap-2 font-semibold tracking-tight"
+          className="flex items-center gap-2.5 tracking-tight"
           onClick={() => onNavigate("predict")}
         >
-          <HeartPulse className="h-5 w-5 text-[var(--color-primary)]" />
-          <span className="hidden sm:inline">Heart Disease Risk</span>
-          <span className="sm:hidden">HD Risk</span>
+          <span className="grid h-7 w-7 place-items-center rounded-md border bg-[color-mix(in_oklch,var(--color-primary)_10%,transparent)]">
+            <HeartPulse className="h-3.5 w-3.5 text-[var(--color-primary)]" />
+          </span>
+          <span className="font-serif text-lg italic">heart.dx</span>
+          <span className="hidden text-xs text-[var(--color-muted-foreground)] sm:inline">
+            · risk explorer
+          </span>
         </button>
 
         <nav className="flex items-center gap-1">
