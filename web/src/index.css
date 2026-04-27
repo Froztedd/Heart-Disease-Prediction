@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light theme defaults */
+  --color-background: oklch(99% 0 0);
+  --color-foreground: oklch(15% 0.02 260);
+  --color-muted: oklch(96% 0.005 260);
+  --color-muted-foreground: oklch(48% 0.02 260);
+  --color-card: oklch(100% 0 0);
+  --color-card-foreground: oklch(15% 0.02 260);
+  --color-border: oklch(91% 0.01 260);
+  --color-input: oklch(91% 0.01 260);
+  --color-primary: oklch(58% 0.18 260);
+  --color-primary-foreground: oklch(98% 0 0);
+  --color-accent: oklch(94% 0.02 260);
+  --color-accent-foreground: oklch(15% 0.02 260);
+  --color-destructive: oklch(58% 0.22 25);
+  --color-destructive-foreground: oklch(98% 0 0);
+  --color-ring: oklch(58% 0.18 260);
+
+  /* Risk-band semantic accents */
+  --color-risk-low:       oklch(65% 0.16 150);
+  --color-risk-moderate:  oklch(78% 0.14 95);
+  --color-risk-high:      oklch(70% 0.18 45);
+  --color-risk-very_high: oklch(60% 0.22 25);
+
+  --radius-md: 0.625rem;
+}
+
+/* Dark theme override */
+.dark {
+  --color-background: oklch(13% 0.012 260);
+  --color-foreground: oklch(96% 0.005 260);
+  --color-muted: oklch(20% 0.012 260);
+  --color-muted-foreground: oklch(68% 0.015 260);
+  --color-card: oklch(17% 0.012 260);
+  --color-card-foreground: oklch(96% 0.005 260);
+  --color-border: oklch(25% 0.012 260);
+  --color-input: oklch(25% 0.012 260);
+  --color-primary: oklch(72% 0.16 260);
+  --color-primary-foreground: oklch(15% 0.02 260);
+  --color-accent: oklch(22% 0.012 260);
+  --color-accent-foreground: oklch(96% 0.005 260);
+  --color-destructive: oklch(60% 0.22 25);
+  --color-destructive-foreground: oklch(98% 0 0);
+  --color-ring: oklch(72% 0.16 260);
+
+  --color-risk-low:       oklch(70% 0.16 150);
+  --color-risk-moderate:  oklch(80% 0.16 95);
+  --color-risk-high:      oklch(72% 0.20 45);
+  --color-risk-very_high: oklch(65% 0.24 25);
+}
+
+@layer base {
+  *, *::before, *::after { border-color: var(--color-border); }
+  body { font-family: var(--font-sans); }
+  .font-mono, code, kbd, samp, pre, .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted-foreground); }
